@@ -1,0 +1,17 @@
+def decode_float8(byte: int) -> tuple[int, int, int]:
+    """8-bitlik sayıyı (işaret, gerçek_üs, mantis) olarak ayırır."""
+    byte &= 0xFF
+    sign = (byte >> 7) & 0x01
+    exp = ((byte >> 4) & 0x07) - 4
+    mantissa = byte & 0x0F
+    return sign, exp, mantissa
+
+
+def float8_to_float(byte: int) -> float:
+    """8-bitlik Vole kayan noktalı sayısını yazdırmak için Python float değerine çevirir."""
+    sign, exp, mantissa = decode_float8(byte)
+    if mantissa == 0:
+        return 0.0
+
+    value = (mantissa / 16.0) * (2 ** exp)
+    return -value if sign == 1 else value
