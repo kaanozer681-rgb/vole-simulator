@@ -1,18 +1,3 @@
-# memory.py - Bellek islemleri ve dosya yukleme (Rol A)
-
-class Memory:
-    def __init__(self):
-        # 256 hucrelik bellek (00 - FF arasi)
-        self.bellek = [0] * 256
-        # program ilk yuklendigindeki halini sakliyoruz ki degisenleri bulalim
-        self.ilk_bellek = [0] * 256
-
-    def oku(self, adres):
-        return self.bellek[adres % 256]
-
-    def yaz(self, adres, deger):
-        self.bellek[adres % 256] = deger % 256
-
     def dosya_yukle(self, dosya_yolu):
         hatalar = []
         gecici_liste = []
@@ -78,11 +63,9 @@ class Memory:
 
         return []
 
-    def degisen_hucreler(self):
-        degisenler = []
-        for i in range(256):
-            if self.bellek[i] != self.ilk_bellek[i]:
-                degisenler.append((i, self.bellek[i]))
-        return degisenler
-
-    
+    def hex_mi(self, metin):
+        gecerli = "0123456789abcdefABCDEF"
+        for ch in metin:
+            if ch not in gecerli:
+                return False
+        return True
