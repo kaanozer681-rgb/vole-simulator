@@ -91,3 +91,69 @@ class Memory:
             if ch not in gecerli:
                 return False
         return True
+
+def rol_a_komut_calistir(opcode, r, xy, s, x, registers, memory, float_cozucu=None):
+    # 1 RXY: bellekten R yazmacina yukle
+    if opcode == 1:
+        deger = memory.oku(xy)
+        registers[r] = deger
+        return None, f"LOAD R{r:X} <- [{xy:02X}]"
+
+    # 2 RXY: R yazmacina direkt XY sayisini yukle
+    elif opcode == 2:
+        registers[r] = xy
+        return None, f"LOAD R{r:X} <- {xy:02X}"
+
+    # 3 RXY: R yazmacini XY bellek adresine kaydet
+    elif opcode == 3:
+        memory.yaz(xy, registers[r])
+        return None, f"STORE [{xy:02X}] <- R{r:X}"
+
+    # D R0S: S yazmacindaki adresten okuyup R'ye yaz
+    elif opcode == 13:
+        hedef_adres = registers[s]
+        deger = memory.oku(hedef_adres)
+        registers[r] = deger
+        return None, f"LOAD R{r:X} <- [[R{s:X}]]"
+
+    # E R0S: R yazmacini S yazmacindaki adrese yaz
+    elif opcode == 14:
+        hedef_adres = registers[s]
+        memory.yaz(hedef_adres, registers[r])
+        return None, f"STORE [[R{s:X}]] <- R{r:X}"
+
+    # F R0X: R yazmacini yazdir
+    elif opcode == 15:
+        val = registers[r]
+        if x == 0:
+            sonuc = f"{val:02X}"
+        elif x == 1:
+            if val >= 128:
+                sonuc = str(val - 256)
+            else:
+                sonuc = str(val)
+        elif x == 2:
+            sonuc = chr(val)
+        elif x == 3:
+            if float_cozucu != None:
+                sonuc = str(float_cozucu(val))
+            else:
+                sonuc = str(basit_float8_coz(val))
+        else:
+            sonuc = "?"
+        return sonuc, f"OUT R{r:X} (mode {x})"
+
+    return None, ""
+
+
+def basit_float8_coz(bayt):
+    if bayt == 0:
+        return 0.0
+    if bayt >= 128:
+        isaret = -1.0
+    else:
+        isaret = 1.0
+    us_bitleri = (bayt // 16) % 8
+    us = us_bitleri - 4
+    mantis = (bayt % 16) / 16.0
+    return isaret * mantis * (2 ** us)
