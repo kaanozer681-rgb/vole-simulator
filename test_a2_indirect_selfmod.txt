@@ -1,0 +1,9 @@
+; Test A2: D ve E dolayli adresleme ile bir sonraki komutu HALT (C0) yapma
+00: 210A       ; R1 <- 0A (hedef adres)
+02: 22C0       ; R2 <- C0 (HALT islem kodu)
+04: E201       ; [[R1]] <- R2 yani [0A] <- C0 (0A adresindeki komutu degistirir)
+06: D301       ; R3 <- [[R1]] yani R3 <- [0A] (C0 degerini oku)
+08: F300       ; R3'u hex yazdir -> C0
+0A: 2499       ; Baslangicta R4 <- 99 idi, ancak 04. adimda [0A]=C0 oldugu icin C099 (HALT) calisir!
+0C: F400       ; Buraya hic ulasilmamali
+0E: C000
