@@ -1,0 +1,9 @@
+; Test A1: Bellek okuma/yazma (1, 2, 3) ve F cikti modlari (X=0, X=1, X=2)
+00: 2041       ; R0 <- 41 (ASCII 'A')
+02: 3050       ; [50] <- R0 (41)
+04: 1150       ; R1 <- [50] (41)
+06: F100       ; R1'i hex yazdir -> 41
+08: F102       ; R1'i ASCII yazdir -> A
+0A: 22FE       ; R2 <- FE (ikiye tumleyende -2)
+0C: F201       ; R2'yi isaretli ondalik yazdir -> -2
+0E: C000       ; HALT
